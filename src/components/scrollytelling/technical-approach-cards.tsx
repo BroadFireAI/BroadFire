@@ -1,4 +1,11 @@
-import { useState, useRef, useEffect, useCallback, type ReactNode } from 'react';
+import {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  type ReactNode,
+  type CSSProperties,
+} from 'react';
 import { cn } from '@/lib/utils';
 import { Grid3X3, Brain, Box, ChevronRight, X } from 'lucide-react';
 
@@ -243,10 +250,14 @@ function ApproachCard({
         'border-japandi-sand/60 bg-japandi-warm-white',
         isExpanded ? 'shadow-lg ring-1' : 'hover:shadow-md hover:-translate-y-1'
       )}
-      style={{
-        ringColor: isExpanded ? approach.accentColor : undefined,
-        borderColor: isExpanded ? approach.accentColor : undefined,
-      }}
+      style={
+        isExpanded
+          ? ({
+              '--tw-ring-color': approach.accentColor,
+              borderColor: approach.accentColor,
+            } as CSSProperties)
+          : undefined
+      }
       onClick={onToggle}
       role="button"
       tabIndex={0}

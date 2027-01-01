@@ -1,5 +1,3 @@
-import React from 'react';
-
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import {
@@ -556,16 +554,12 @@ export function EcosystemMap() {
                   >
                     <div
                       className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded"
-                      style={{ backgroundColor: `${activePlatform.color}14` }}
+                      style={{
+                        backgroundColor: `${activePlatform.color}14`,
+                        color: activePlatform.color,
+                      }}
                     >
-                      <EntryIcon
-                        type={ep.type}
-                        className="h-3.5 w-3.5"
-                        style={
-                          { color: activePlatform.color } as React.CSSProperties &
-                            Record<string, string>
-                        }
-                      />
+                      <EntryIcon type={ep.type} className="h-3.5 w-3.5" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-japandi-charcoal">{ep.label}</p>
