@@ -29,7 +29,11 @@ function head(url: string, label: string, title: string, description: string) {
       alternateName: aliases,
       url: origin,
       logo: origin + 'icon.svg',
-      sameAs: ['https://github.com/BroadFireAI'],
+      sameAs: [
+        'https://github.com/BroadFireAI',
+        'https://x.com/BroadFireLab',
+        'https://www.youtube.com/@BroadFire',
+      ],
       founder: {
         '@type': 'Person',
         name: 'Divyansh Goyal',
