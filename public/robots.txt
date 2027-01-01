@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://broadfire.ai/sitemap.xml
+Sitemap: https://broadfire.onrender.com/sitemap.xml

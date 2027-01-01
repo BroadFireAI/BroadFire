@@ -1,54 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="BroadFire AI - A research lab focused on mechanistic interpretability, scientific machine learning, and GPU-accelerated medical imaging." />
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://broadfire.ai/" />
-  <meta property="og:title" content="BroadFire AI - Research Lab" />
-  <meta property="og:description" content="Advancing AI through mechanistic interpretability, scientific machine learning, and GPU-accelerated medical imaging." />
-  <meta property="og:image" content="https://broadfire.ai/og-image.png" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://broadfire.ai/" />
-  <meta name="twitter:title" content="BroadFire AI - Research Lab" />
-  <meta name="twitter:description" content="Advancing AI through mechanistic interpretability, scientific machine learning, and GPU-accelerated medical imaging." />
-  <meta name="twitter:image" content="https://broadfire.ai/og-image.png" />
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://broadfire.ai/" />
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-  <title>BroadFire AI</title>
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "BroadFire AI",
-    "url": "https://broadfire.ai",
-    "description": "A research lab focused on mechanistic interpretability, scientific machine learning, and GPU-accelerated medical imaging.",
-    "sameAs": [
-      "https://github.com/broadfire-ai",
-      "https://twitter.com/broadfire_ai"
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BroadFire AI is an independent research lab studying continual learning, latent learning and hierarchical credit assignment through the lens of neuroscience.">
+<script>
+  const systemDark=window.matchMedia('(prefers-color-scheme: dark)');
+  const preferenceKey='broadfire.theme';
+  let preferredTheme;
+  try { preferredTheme=localStorage.getItem(preferenceKey); } catch {}
+  document.documentElement.classList.toggle('dark',preferredTheme ? preferredTheme==='dark' : systemDark.matches);
+</script>
+<title>BroadFire AI Lab</title>
+<link rel="canonical" href="https://broadfire.onrender.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2383a6ff' d='M16 31C-1 31 2 13 7 10c0 10 13-2 12-10 14 15 13 31-3 31Z'/%3E%3Cpath d='M12 18v4m7-4v4' stroke='%23202747' stroke-linecap='round' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BroadFire AI Lab">
+<meta property="og:description" content="How do agents learn from experience? Explore continual learning, latent learning and hierarchical credit assignment.">
+<meta property="og:url" content="https://broadfire.onrender.com/">
+<meta property="og:image" content="https://broadfire.onrender.com/clouds.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"BroadFire AI","url":"https://broadfire.onrender.com/","sameAs":["https://github.com/BroadFireAI"]}
+</script>
+<link rel="stylesheet" href="/lab/style.css">
 </head>
-
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/index.tsx"></script>
+<header id="home">
+  <a class="logo" href="#home" aria-label="BroadFire AI Lab home"><i class="friend wave"></i><span>broadfire<br>ai lab</span></a>
+  <nav aria-label="Main">
+    <a href="#home">home</a>
+    <a href="#research">research</a>
+    <a href="#experiments">experiments</a>
+    <a href="#about">about</a>
+    <a href="https://github.com/BroadFireAI" class="git">github <span aria-hidden="true">↗</span></a>
+  </nav>
+  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9 9 0 1 0 11 11 9 9 0 0 1-11-11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
+  </button>
+</header>
+<main>
+  <div class="hero">
+    <div class="sky" role="img" aria-label="Three little flame spirits float above soft clouds. One reaches out to a glowing star."></div>
+    <div class="welcome">
+      <h1>learning from<br>experience</h1>
+      <p>BroadFire AI is an independent research lab. We look to neuroscience to understand how agents learn new skills, build models of the world and adapt to change.</p>
+    </div>
+  </div>
+  <section id="research">
+    <h2>Research focus</h2>
+    <div class="cards">
+      <a href="#experiments" data-show="0">
+        <i class="friend book"></i>
+        <h3>Continual learning</h3>
+        <p>How can an agent adapt without forgetting? We ask whether recruiting a different set of neurons for each new context helps preserve earlier skills.</p>
+        <span>Explore memory <b>↗</b></span>
+      </a>
+      <a href="#experiments" data-show="1">
+        <i class="friend glass"></i>
+        <h3>Latent learning</h3>
+        <p>An animal can learn the layout of a room before it has a reason to cross it. We ask how an agent builds a world model through exploration alone.</p>
+        <span>Explore world models <b>↗</b></span>
+      </a>
+      <a href="#experiments" data-show="2">
+        <i class="friend blocks"></i>
+        <h3>Hierarchical credit assignment</h3>
+        <p>When a prediction fails, which connections should change? We study how feedback from higher brain areas might guide learning in earlier sensory circuits.</p>
+        <span>Explore feedback <b>↗</b></span>
+      </a>
+    </div>
+  </section>
+  <section id="experiments">
+    <h2>One maze, three questions</h2>
+    <p class="lead">Imagine an agent exploring a maze. These proposed experiments use the same setting to test three different ideas about learning.</p>
+    <div class="choices" role="group" aria-label="Choose a research question">
+      <button aria-pressed="true" data-case="0">Continual learning</button>
+      <button aria-pressed="false" data-case="1">Latent learning</button>
+      <button aria-pressed="false" data-case="2">Hierarchical credit assignment</button>
+    </div>
+    <div class="study">
+      <div class="example">
+        <div id="drawing"></div>
+        <button class="action" id="switch"></button>
+        <p id="caption" aria-live="polite"></p>
+      </div>
+      <div class="detail" aria-live="polite">
+        <h3 id="question"></h3>
+        <p id="idea"></p><p id="test"></p>
+        <a id="paper"></a>
+      </div>
+    </div>
+  </section>
+  <section id="about">
+    <h2>About BroadFire</h2>
+    <div class="about">
+      <div>
+        <p>BroadFire AI is an independent research initiative founded by <a href="https://divingdiv.github.io/">Divyansh Goyal</a>. We bring questions from neuroscience and cognitive science into the design of learning algorithms.</p>
+        <p>Our interest in the neocortex starts with a puzzle. The same circuits that help us recognize a door in one building can help us find a way out of another. How do local changes in those circuits produce concepts that transfer across settings?</p>
+      </div>
+      <aside>
+        <h3>Reading list</h3>
+        <a href="https://grewelab.org/research/bio-inspired-ai">Grewe Lab · AI inspired by biology <b>↗</b></a>
+        <a href="https://agenticlearning.ai/">NYU · Agentic Learning AI Lab <b>↗</b></a>
+        <a href="https://www.opentslm.com/">OpenTSLM · Temporal reasoning <b>↗</b></a>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer><a class="logo" href="#home"><i class="friend wave"></i>broadfire ai lab</a><a href="https://github.com/BroadFireAI">github ↗</a><a href="#home">back to top ↑</a></footer>
+<script type="module" src="/lab/lab.js"></script>
 </body>
-
 </html>
