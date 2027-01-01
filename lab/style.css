@@ -198,4 +198,4 @@ footer{flex-wrap:wrap}
 footer .socials{display:flex;align-items:center;gap:20px;white-space:nowrap}
 footer .socials a{padding-block:10px}
 @media(max-width:980px){footer{gap:12px 20px}footer .logo{width:100%}}
-@media(max-width:670px){footer .socials{order:3;width:100%}}
+@media(max-width:670px){footer .socials{width:100%}}
