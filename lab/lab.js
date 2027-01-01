@@ -90,3 +90,93 @@ document.querySelectorAll('[data-show]').forEach(el=>el.addEventListener('click'
 document.querySelectorAll('[data-case]').forEach(el=>el.addEventListener('click',()=>choose(+el.dataset.case)));
 get('switch').onclick=()=>{alt=!alt;render()};
 choose(0);
+
+// The scene has independent sky, flame and spark layers. The hit area stays still.
+const mascot = get('mascot');
+const scene = mascot.closest('.scene');
+const flame = scene.querySelector('.flame');
+const star = scene.querySelector('.starlight');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+let motion, restTimer;
+function scatter(){
+  if(reduced.matches || !star.animate) return;
+  const radius=star.offsetWidth;
+  for (let i=0;i<8;i++) {
+    const bit=document.createElement('i');
+    bit.className='spark';
+    bit.style.width=(4+Math.random()*6)+'%';
+    const angle=Math.PI*(i/4+Math.random()*.1);
+    const distance=radius*(.28+Math.random()*.38);
+    const x=distance*Math.cos(angle),y=distance*Math.sin(angle);
+    star.append(bit);
+    const paths=[0,.25,.5,.75,1].map(t=>({
+      transform:'translate('+(x*t)+'px,'+(y*t+radius*(.27*t*t-.18*t))+'px) rotate('+(t*110)+'deg)',
+      opacity:Math.sin(t*Math.PI)
+    }));
+    bit.animate(paths,{duration:1150+i*50,easing:'ease-out',fill:'both'}).onfinish=()=>bit.remove();
+  }
+}
+function greet(){
+  scene.classList.add('awake');
+  if (motion || reduced.matches || !flame.animate) return;
+  scatter();
+  motion=flame.animate([
+    {transform:'translate(0,0) rotate(0deg)'},
+    {transform:'translate(-1.1%,-4%) rotate(-6deg)',offset:.31},
+    {transform:'translate(-.55%,-2.3%) rotate(1deg)',offset:.59},
+    {transform:'translate(.45%,-1.6%) rotate(3deg)',offset:.76},
+    {transform:'translate(0,0) rotate(0deg)'}
+  ].map(frame=>({...frame,easing:'ease-in-out'})),{duration:3400,iterations:Infinity});
+}
+function rest(){
+  scene.classList.remove('awake');
+  if(!motion) return;
+  const pose=getComputedStyle(flame).transform;
+  motion.cancel();
+  motion=null;
+  if(!reduced.matches) flame.animate([{transform:pose},{transform:'none'}],{duration:420,easing:'ease-out'});
+}
+mascot.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')greet()});
+mascot.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')rest()});
+mascot.addEventListener('focus',()=>{if(mascot.matches(':focus-visible'))greet()});
+mascot.addEventListener('blur',rest);
+mascot.addEventListener('click',()=>{
+  if(motion) scatter();
+  else greet();
+  clearTimeout(restTimer);
+  restTimer=setTimeout(()=>{if(!mascot.matches(':hover')||!matchMedia('(hover:hover)').matches)rest()},3300);
+});
+reduced.addEventListener('change',rest);
+
+// No music is requested until a visitor chooses to listen.
+const music=get('music'), toggle=get('lofi'), level=get('level');
+const player=toggle.closest('.player');
+function volume(){
+  music.volume=Number(level.value)/100;
+  level.setAttribute('aria-valuetext',level.value+' percent');
+}
+volume();
+level.addEventListener('input',volume);
+function playback(){
+  const playing=!music.paused;
+  toggle.classList.toggle('playing',playing);
+  const label=(playing?'Pause':'Play')+' Cloud Study';
+  toggle.title=label;
+  toggle.setAttribute('aria-label',label+', lo fi music');
+}
+music.addEventListener('play',playback);
+music.addEventListener('pause',playback);
+toggle.addEventListener('click',async ()=>{
+  get('audioStatus').textContent='';
+  if(!music.paused){music.pause();return}
+  try {await music.play()}catch(error){
+    if(error.name!=='AbortError')get('audioStatus').textContent='Audio unavailable. Press play to retry.';
+    playback();
+  }
+});
+player.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){toggle.focus();player.classList.add('dismissed')}
+});
+for(const eventName of ['pointerenter','focusin','pointerdown']){
+  player.addEventListener(eventName,()=>player.classList.remove('dismissed'));
+}

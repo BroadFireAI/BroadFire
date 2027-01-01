@@ -35,14 +35,35 @@
     <a href="#about">about</a>
     <a href="https://github.com/BroadFireAI" class="git">github <span aria-hidden="true">↗</span></a>
   </nav>
+  <div class="controls">
+    <div class="player">
+      <button id="lofi" type="button" aria-label="Play Cloud Study, lo fi music" title="Play Cloud Study">
+        <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="play" d="M4 2.5v13L15 9Z"/><path class="pause" d="M3 3h4v12H3zm8 0h4v12h-4z"/></svg>
+        lo fi
+        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <div class="volume">
+        <label for="level">Cloud Study <span>volume</span></label>
+        <input type="range" id="level" min="0" max="100" value="45" aria-label="Music volume">
+      </div>
+      <audio id="music" loop preload="none" src="/lab/assets/cloudstudy.mp3"></audio>
+      <span id="audioStatus" role="status"></span>
+    </div>
   <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9 9 0 1 0 11 11 9 9 0 0 1-11-11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
   </button>
+  </div>
 </header>
 <main>
   <div class="hero">
-    <div class="sky" role="img" aria-label="Three little flame spirits float above soft clouds. One reaches out to a glowing star."></div>
+    <div class="sky">
+      <div class="scene">
+        <div class="flame" aria-hidden="true"></div>
+        <div class="starlight" aria-hidden="true"></div>
+        <button type="button" id="mascot" aria-label="Make the flame mascot chase the star"></button>
+      </div>
+    </div>
     <div class="welcome">
       <h1>learning from<br>experience</h1>
       <p>BroadFire AI is an independent research lab. We look to neuroscience to understand how agents learn new skills, build models of the world and adapt to change.</p>
