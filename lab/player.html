@@ -1,0 +1,13 @@
+    <div class="player">
+      <button id="lofi" type="button" aria-label="Play Cloud Study, lo fi music" title="Play Cloud Study">
+        <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="play" d="M4 2.5v13L15 9Z"/><path class="pause" d="M3 3h4v12H3zm8 0h4v12h-4z"/></svg>
+        lo fi
+        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <div class="volume">
+        <label for="level">Cloud Study <span>volume</span></label>
+        <input type="range" id="level" min="0" max="100" value="45" aria-label="Music volume">
+      </div>
+      <audio id="music" loop preload="none" src="/lab/assets/cloudstudy.mp3"></audio>
+      <span id="audioStatus" role="status"></span>
+    </div>

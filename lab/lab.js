@@ -1,46 +1,5 @@
+import studies from './studies.json';
 const get=id=>document.getElementById(id);
-const theme=get('theme');
-function setTheme(dark){
-  document.documentElement.classList.toggle('dark',dark);
-  theme.setAttribute('aria-pressed',String(dark));
-  theme.title=dark?'Switch to light mode':'Switch to dark mode';
-}
-setTheme(document.documentElement.classList.contains('dark'));
-theme.onclick=()=>{
-  const dark=!document.documentElement.classList.contains('dark');
-  preferredTheme=dark?'dark':'light';
-  setTheme(dark);
-  try {localStorage.setItem(preferenceKey,preferredTheme)} catch {}
-};
-systemDark.addEventListener('change',e=>{if(!preferredTheme)setTheme(e.matches)});
-
-const studies=[
-  {
-    title:'Can an agent learn a detour and remember the shortcut?',
-    idea:'An agent learns the quickest way to a star. Then a gate closes. The agent has to learn a detour without knowing when the maze will change again.',
-    test:'We would compare agents that update the whole network with agents that update a smaller group of neurons in each context. Once the gate reopens, we would count how many attempts each agent needs to use the shortcut again.',
-    read:'Activity regularization in continual learning',
-    url:'https://arxiv.org/abs/2212.04316',
-    button:['Close the gate','Reopen the gate'],
-    caption:['The direct route crosses the open gate.','A closed gate forces a detour. Reopen it to compare the routes.']
-  },{
-    title:'What does an agent know before it has a goal?',
-    idea:'Give an agent time to explore without labels or rewards. It can learn that a passage connects two rooms or that pushing a door changes what it can reach. Those predictions are the beginnings of a world model.',
-    test:'Now put a reward in a familiar room. On the first attempt, does the explorer reach it in fewer steps than an agent seeing the maze for the first time? An early advantage would suggest that learning began during exploration.',
-    read:'Tolman on cognitive maps',
-    url:'https://psychclassics.yorku.ca/Tolman/Maps/maps',
-    button:['Reveal the goal','Hide the goal'],
-    caption:['The dotted trail shows a possible exploration path. There is no reward yet.','The star is new. The passages are familiar. Can the agent combine them into a shorter route?']
-  },{
-    title:'Which connections should change after a mistake?',
-    idea:'An agent mistakes a closed gate for an open passage. Some neurons respond to edges. Others combine those signals to recognize a gate. A wrong prediction tells us that something failed, but where did the error begin?',
-    test:'We would test whether feedback from the prediction layer can help earlier layers adjust their connections using local signals. That is a question about credit across layers. Identifying which past action caused a later reward is a separate problem called temporal credit assignment.',
-    read:'Credit assignment through deep feedback control',
-    url:'https://arxiv.org/abs/2106.07887',
-    button:['Trace the feedback','Show the prediction'],
-    caption:['A model sees the bars of a gate but predicts that the path is open.','After a collision, feedback could guide changes in the circuits that formed the prediction.']
-  }
-];
 let selected=0,alt=false;
 const colors={blue:'var(--path,#3f74dc)',orange:'var(--feedback,#c95b37)'};
 const drawPath=(d,stroke,width,dash='')=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+dash+'"/>';
@@ -82,7 +41,7 @@ function choose(i){
   get('question').textContent=s.title;
   get('idea').textContent=s.idea;
   get('test').textContent=s.test;
-  get('paper').textContent=s.read+' ↗';
+  get('paper').textContent=s.read+'\u00a0↗';
   get('paper').href=s.url;
   render();
 }

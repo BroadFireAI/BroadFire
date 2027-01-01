@@ -3,58 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="BroadFire AI is an independent research lab studying continual learning, latent learning and hierarchical credit assignment through the lens of neuroscience.">
-<script>
-  const systemDark=window.matchMedia('(prefers-color-scheme: dark)');
-  const preferenceKey='broadfire.theme';
-  let preferredTheme;
-  try { preferredTheme=localStorage.getItem(preferenceKey); } catch {}
-  document.documentElement.classList.toggle('dark',preferredTheme ? preferredTheme==='dark' : systemDark.matches);
-</script>
-<title>BroadFire AI Lab</title>
-<link rel="canonical" href="https://broadfire.onrender.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2383a6ff' d='M16 31C-1 31 2 13 7 10c0 10 13-2 12-10 14 15 13 31-3 31Z'/%3E%3Cpath d='M12 18v4m7-4v4' stroke='%23202747' stroke-linecap='round' stroke-width='2.5'/%3E%3C/svg%3E">
-<meta property="og:type" content="website">
-<meta property="og:title" content="BroadFire AI Lab">
-<meta property="og:description" content="How do agents learn from experience? Explore continual learning, latent learning and hierarchical credit assignment.">
-<meta property="og:url" content="https://broadfire.onrender.com/">
-<meta property="og:image" content="https://broadfire.onrender.com/clouds.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"BroadFire AI","url":"https://broadfire.onrender.com/","sameAs":["https://github.com/BroadFireAI"]}
-</script>
-<link rel="stylesheet" href="/lab/style.css">
+<title>BroadFire AI Lab | Learning from experience</title>
+<meta name="description" content="BroadFire AI Lab is an independent research lab founded by Divyansh Goyal. We study continual learning, latent learning and hierarchical credit assignment.">
+<!--LAB_HEAD-->
 </head>
 <body>
-<header id="home">
-  <a class="logo" href="#home" aria-label="BroadFire AI Lab home"><i class="friend wave"></i><span>broadfire<br>ai lab</span></a>
-  <nav aria-label="Main">
-    <a href="#home">home</a>
-    <a href="#research">research</a>
-    <a href="#experiments">experiments</a>
-    <a href="#about">about</a>
-    <a href="https://github.com/BroadFireAI" class="git">github <span aria-hidden="true">↗</span></a>
-  </nav>
-  <div class="controls">
-    <div class="player">
-      <button id="lofi" type="button" aria-label="Play Cloud Study, lo fi music" title="Play Cloud Study">
-        <svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><path class="play" d="M4 2.5v13L15 9Z"/><path class="pause" d="M3 3h4v12H3zm8 0h4v12h-4z"/></svg>
-        lo fi
-        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      </button>
-      <div class="volume">
-        <label for="level">Cloud Study <span>volume</span></label>
-        <input type="range" id="level" min="0" max="100" value="45" aria-label="Music volume">
-      </div>
-      <audio id="music" loop preload="none" src="/lab/assets/cloudstudy.mp3"></audio>
-      <span id="audioStatus" role="status"></span>
-    </div>
-  <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a9 9 0 1 0 11 11 9 9 0 0 1-11-11Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
-  </button>
-  </div>
-</header>
+<!--LAB_HEADER-->
 <main>
   <div class="hero">
     <div class="sky">
@@ -65,8 +19,8 @@
       </div>
     </div>
     <div class="welcome">
-      <h1>learning from<br>experience</h1>
-      <p>BroadFire AI is an independent research lab. We look to neuroscience to understand how agents learn new skills, build models of the world and adapt to change.</p>
+      <h1>learning from <br>experience</h1>
+      <p>At BroadFire AI Lab, we look to neuroscience to understand how agents learn new skills, build models of the world and adapt to change.</p>
     </div>
   </div>
   <section id="research">
@@ -94,7 +48,8 @@
   </section>
   <section id="experiments">
     <h2>One maze, three questions</h2>
-    <p class="lead">Imagine an agent exploring a maze. These proposed experiments use the same setting to test three different ideas about learning.</p>
+    <p class="lead">Imagine an agent exploring a maze. These proposed experiments use the same setting to test three different ideas about learning. <a href="/research/">Read all three proposals</a>.</p>
+    <noscript><style>.choices,.example,.controls,#mascot{display:none}.study{display:block}</style></noscript>
     <div class="choices" role="group" aria-label="Choose a research question">
       <button aria-pressed="true" data-case="0">Continual learning</button>
       <button aria-pressed="false" data-case="1">Latent learning</button>
@@ -107,18 +62,16 @@
         <p id="caption" aria-live="polite"></p>
       </div>
       <div class="detail" aria-live="polite">
-        <h3 id="question"></h3>
-        <p id="idea"></p><p id="test"></p>
-        <a id="paper"></a>
+        <!--INITIAL_STUDY-->
       </div>
     </div>
   </section>
   <section id="about">
-    <h2>About BroadFire</h2>
+    <h2>About BroadFire AI Lab</h2>
     <div class="about">
       <div>
-        <p>BroadFire AI is an independent research initiative founded by <a href="https://divingdiv.github.io/">Divyansh Goyal</a>. We bring questions from neuroscience and cognitive science into the design of learning algorithms.</p>
-        <p>Our interest in the neocortex starts with a puzzle. The same circuits that help us recognize a door in one building can help us find a way out of another. How do local changes in those circuits produce concepts that transfer across settings?</p>
+        <p>BroadFire Lab was founded by <a href="https://divingdiv.github.io/">Divyansh Goyal</a>. We bring questions from neuroscience and cognitive science into the design of learning algorithms.</p>
+        <p>Our interest in the neocortex starts with a puzzle. The same circuits that help us recognize a door in one building can help us find a way out of another. How do local changes in those circuits produce concepts that transfer across settings? <a href="/about/">More about the lab</a>.</p>
       </div>
       <aside>
         <h3>Reading list</h3>
@@ -129,7 +82,7 @@
     </div>
   </section>
 </main>
-<footer><a class="logo" href="#home"><i class="friend wave"></i>broadfire ai lab</a><a href="https://github.com/BroadFireAI">github ↗</a><a href="#home">back to top ↑</a></footer>
+<!--LAB_FOOTER-->
 <script type="module" src="/lab/lab.js"></script>
 </body>
 </html>

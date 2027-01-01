@@ -1,0 +1,13 @@
+<script>
+  const systemDark=window.matchMedia('(prefers-color-scheme: dark)');
+  const preferenceKey='broadfire.theme';
+  let preferredTheme;
+  try { preferredTheme=localStorage.getItem(preferenceKey); } catch {}
+  document.documentElement.classList.toggle('dark',preferredTheme ? preferredTheme==='dark' : systemDark.matches);
+</script>
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="stylesheet" href="/lab/style.css">
+<link rel="describedby" href="/llms.txt" type="text/plain">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<script type="module" src="/lab/theme.js"></script>

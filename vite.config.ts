@@ -1,4 +1,5 @@
 import path from 'path';
+import { inputs, labPages } from './lab/pages';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -7,7 +8,7 @@ export default defineConfig({
     port: 3000,
     host: '0.0.0.0',
   },
-  plugins: [react()],
+  plugins: [labPages(), react()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
@@ -23,13 +24,7 @@ export default defineConfig({
       },
     },
     rollupOptions: {
-      output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-          'vendor-three': ['three'],
-          'vendor-icons': ['lucide-react'],
-        },
-      },
+      input: inputs,
     },
   },
 });

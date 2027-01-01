@@ -1,0 +1,16 @@
+# BroadFire AI Lab
+
+> BroadFire AI Lab, also known as BroadFire Lab, is an independent research initiative founded by Divyansh Goyal. It studies how artificial agents learn from experience, drawing on neuroscience and cognitive science.
+
+The maze examples illustrate proposed experiments. They do not report experimental results.
+
+## Research
+
+- [Research overview](https://broadfire.onrender.com/research/): Proposals and references for continual learning, latent learning and hierarchical credit assignment.
+- [World models and latent learning](https://broadfire.onrender.com/world-models/): How exploration might help an agent plan a new route before it has received a reward.
+
+## Lab
+
+- [BroadFire AI Lab](https://broadfire.onrender.com/): Official site and interactive maze.
+- [About the lab](https://broadfire.onrender.com/about/): Founder, motivation and research questions.
+- [BroadFire on GitHub](https://github.com/BroadFireAI): Public code.
